@@ -37,7 +37,10 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter {
 			try {
 				
 				String username = jwtUtil.getUsername(token);
+				//토큰 검증(위조 여부 확인) 후에 username 추출
+				//위조 확인 후에 명부에서 직원 정보 찾기
 				
+				//오늘 출입 허가 명단에 이름을 올리는 작업
 				if(SecurityContextHolder.getContext().getAuthentication() == null ) {
 					
 					UserDetails userDetails = userDetailsService.loadUserByUsername(username);
@@ -58,12 +61,12 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter {
 							
 				}
 				
-			} catch(Exception e) {
+			} catch(Exception e) { //불량 출입증->출입 허가 없이 초기화
 				SecurityContextHolder.clearContext();				
 			}
 			
 		}
-		
+		//검사 끝났으니 다음 컨트롤러 요청으로 보내기
 		filterChain.doFilter(request, response);
 		
 	}
