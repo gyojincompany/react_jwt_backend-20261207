@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.gyojincompany.jwtboard.dto.BoardResponseDto;
 import com.gyojincompany.jwtboard.entity.Board;
+import com.gyojincompany.jwtboard.entity.SiteUser;
 import com.gyojincompany.jwtboard.repository.BoardRepository;
 import com.gyojincompany.jwtboard.repository.UserRepository;
 
@@ -33,6 +34,22 @@ public class BoardService {
 			new IllegalArgumentException("게시글이 없습니다.")				
 				);
 		return new BoardResponseDto(board); //Board 엔티티가 BoardResponseDto로 변환되어 반환
+	}
+	
+	//게시글 쓰기
+	public void create(BoardResponseDto bDto, String username) {
+		SiteUser user = userRepository.findByUsername(username).orElseThrow(()->
+				new IllegalArgumentException("회원이 없습니다.")
+		);
+		
+		Board board = new Board();
+		
+		board.setTitle(bDto.getTitle());
+		board.setContent(bDto.getContent());
+		board.setAuthor(user);
+		
+		boardRepository.save(board);
+		
 	}
 	
 }
