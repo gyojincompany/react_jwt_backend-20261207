@@ -31,7 +31,7 @@ public class UserService {
 		//비밀번호 암호화
 		user.setPassword(passwordEncoder.encode(password));
 		
-		user.setRole("USER");
+		user.setRole("USER"); //회원 권한 추가(user, admin)
 		
 		userRepository.save(user);
 	}
